@@ -58,7 +58,7 @@ class MacroEngine(
                     ui.post { done(result) }
                 }
             },
-            "CuttoolTiming",
+            "MacroMonileTiming",
         ).also { it.start() }
         return true
     }

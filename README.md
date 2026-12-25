@@ -1,4 +1,6 @@
-# CUTTOOL Mobile 1.0.0
+# Macro Monile 1.0.1
+
+Trước đây tên CUTTOOL Mobile (1.0.0); đổi tên thành Macro Monile từ 1.0.1. Package vẫn `vn.wafu.mobile` để cài đè giữ dữ liệu.
 
 Macro cảm ứng Genshin Impact cho Android, chạy bằng **Shizuku**, không root,
 không Accessibility Service, không quyền Internet.
@@ -107,13 +109,13 @@ px). Không tuyên bố chính xác tuyệt đối: số đo phụ thuộc máy 
 
 Build ngoài AndroidIDE (máy tính/VM): `./manual-build.sh test` — build tay
 bằng aapt2/kotlinc/d8 (không Gradle), chạy unit test, ký debug, xuất
-`cuttool-mobile-1.0.0-debug.apk`.
+`macro-monile-1.0.1-debug.apk`.
 
 ## Hướng dẫn sử dụng nhanh
 
 1. Bật **Wireless Debugging** (nút trong app), mở Shizuku → khởi động qua
    gỡ lỗi không dây.
-2. Trong CUTTOOL Mobile chạm **Kết nối Shizuku**, cấp quyền.
+2. Trong Macro Monile chạm **Kết nối Shizuku**, cấp quyền.
 3. Hiệu chỉnh 6 điểm chạm (A/D/E/Q/tâm cần/điểm đẩy W) từ ảnh chụp ngang
    hoặc nền trống. Xoay ngang đúng kích thước game.
 4. Chạm **Bật macro (nút nổi)**, cấp quyền hiển thị trên app khác nếu hỏi.

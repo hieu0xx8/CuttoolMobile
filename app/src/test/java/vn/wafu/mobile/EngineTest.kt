@@ -46,6 +46,23 @@ class EngineTest {
         }
     }
 
+    @Test fun legacySkirk2MacroRuns() {
+        // Steps from the user's skirk2.macro.json exported by an older build.
+        val steps = listOf(
+            "Q", "WAIT 1700", "E", "N2D", "N2D", "N2C", "N2D", "N2D", "N3W",
+            "N2D", "N2D", "N3W", "N2D", "N2CD", "N2D", "N3W", "N2D", "N3",
+        )
+        var t = 0.0
+        val clock = object : vn.wafu.mobile.macro.Timeline {
+            override fun now() = t
+            override fun until(seconds: Double) { t = maxOf(t, seconds) }
+            override fun touch(key: String, down: Boolean) {}
+        }
+        val engine = Skirk(clock, 120, true)
+        for (step in steps) engine.run(step)
+        assertTrue("skirk2 duration $t", t > 10.0)
+    }
+
     @Test fun timingStatsPercentiles() {
         val stats = TimingStats.from((1..100).map { it.toDouble() }, 105)
         assertEquals(100, stats.success)

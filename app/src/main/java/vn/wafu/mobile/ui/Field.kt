@@ -182,7 +182,7 @@ class Field : AppCompatActivity() {
         note =
             "Thành công ${stats.success}/30 • bỏ lỡ ${stats.missed} • dư $extra • P50 ${fmt(stats.p50)} ms • P95 ${fmt(stats.p95)} ms • P99 ${fmt(stats.p99)} ms • lệch lớn nhất ${fmt(stats.maxDeviationMs)} ms / ${fmt(errors.values.maxOrNull())} px"
         lastReport = "$note\n$msg"
-        android.util.Log.i("CuttoolLab", lastReport)
+        android.util.Log.i("MacroMonileLab", lastReport)
         board.invalidate()
         MaterialAlertDialogBuilder(this)
             .setTitle("Benchmark timing")
@@ -190,7 +190,7 @@ class Field : AppCompatActivity() {
             .setNeutralButton("Sao chép") { _, _ ->
                 val details = "${android.os.Build.MODEL} · Android ${android.os.Build.VERSION.RELEASE} · ${android.os.Build.DISPLAY}\n$lastReport"
                 getSystemService(android.content.ClipboardManager::class.java)
-                    .setPrimaryClip(android.content.ClipData.newPlainText("CUTTOOL Mobile", details))
+                    .setPrimaryClip(android.content.ClipData.newPlainText("Macro Monile", details))
                 finish()
             }
             .setPositiveButton("Đo lại") { _, _ -> measure() }

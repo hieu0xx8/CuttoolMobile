@@ -64,10 +64,12 @@ class Skirk(val clock: Timeline, val fps: Int, val linux: Boolean) {
         when (step) {
             "Q" -> tap("Q", ctrl)
             "C" -> tap("A", chargedHoldSeconds)
-            "N3W" -> {
+            "N3", "N3W" -> {
+                // N3 comes from older CUTTOOL Mobile macros (e.g. skirk2):
+                // same N3 timing as N3W, without the closing W push.
                 spam(.6, .6)
                 at(lookup(listOf(30, 60, 100, 120, 220), listOf(1.5, 1.366, 1.34, 1.32, 1.285)))
-                tap("W", ctrl)
+                if (step == "N3W") tap("W", ctrl)
             }
             "N3D" -> {
                 spam(.6, .6, true)
@@ -141,7 +143,7 @@ class Skirk(val clock: Timeline, val fps: Int, val linux: Boolean) {
         const val ea120 = "C0:  Combo Skirk C0 EA 120fps"
         const val eqa60 = "C0:  Combo Skirk C0 EQA 60fps"
 
-        val blocks = "N3W N3D N2D N2 N2C N2CD N2CD_SLOW N2Q N5D N5 E Q C".split(" ")
+        val blocks = "N3 N3W N3D N2D N2 N2C N2CD N2CD_SLOW N2Q N5D N5 E Q C".split(" ")
         val presets =
             linkedMapOf(
                 eqa120 to

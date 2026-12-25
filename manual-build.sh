@@ -74,8 +74,8 @@ src = src.replace(' xmlns:tools="http://schemas.android.com/tools"', "")
 src = src.replace("${applicationId}", "vn.wafu.mobile")
 src = src.replace(
     "<manifest ",
-    '<manifest package="vn.wafu.mobile" android:versionCode="3" '
-    'android:versionName="1.0.0" ', 1)
+    '<manifest package="vn.wafu.mobile" android:versionCode="4" '
+    'android:versionName="1.0.1" ', 1)
 # library-merged pieces (androidx.core, startup, profileinstaller)
 src = src.replace(
     " <queries>",
@@ -120,7 +120,7 @@ for f in "${FLATS[@]}"; do OVERLAYS+=(-R "$f"); done
   --extra-packages "$(cat "$WORK/packages.txt")" \
   --auto-add-overlay \
   --min-sdk-version 34 --target-sdk-version 37 \
-  --version-code 3 --version-name 1.0.0 \
+  --version-code 4 --version-name 1.0.1 \
   "${OVERLAYS[@]}"
 
 echo "== compile Kotlin + Java =="
@@ -163,8 +163,8 @@ if [ ! -f "$KEYSTORE" ]; then
     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 fi
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android \
-  --key-pass pass:android --out cuttool-mobile-1.0.0-debug.apk "$WORK/aligned.apk"
-"$BT/apksigner" verify --verbose cuttool-mobile-1.0.0-debug.apk | head -5
-"$BT/aapt2" dump badging cuttool-mobile-1.0.0-debug.apk | head -5
-ls -la cuttool-mobile-1.0.0-debug.apk
-sha256sum cuttool-mobile-1.0.0-debug.apk
+  --key-pass pass:android --out macro-monile-1.0.1-debug.apk "$WORK/aligned.apk"
+"$BT/apksigner" verify --verbose macro-monile-1.0.1-debug.apk | head -5
+"$BT/aapt2" dump badging macro-monile-1.0.1-debug.apk | head -5
+ls -la macro-monile-1.0.1-debug.apk
+sha256sum macro-monile-1.0.1-debug.apk

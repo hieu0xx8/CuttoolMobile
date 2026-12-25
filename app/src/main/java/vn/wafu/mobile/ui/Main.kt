@@ -214,7 +214,7 @@ class Main : AppCompatActivity() {
         body = col().apply { setPadding(dp(16), dp(20), dp(16), dp(14)) }
         scroll.addView(body)
         setContentView(scroll)
-        label(body, "CUTTOOL Mobile 1.0.0", 26, true).setPadding(0, 0, 0, dp(12))
+        label(body, "Macro Monile 1.0.1", 26, true).setPadding(0, 0, 0, dp(12))
         group("Kết nối") { c ->
             state = label(c, "", 15)
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -229,7 +229,7 @@ class Main : AppCompatActivity() {
             }
             half("Kết nối Shizuku") { app.connect(true) }
             half("Wireless Debugging") { wirelessDebugging() }
-            label(c, "Shizuku phải đang chạy (khởi động qua Wireless Debugging) và cấp quyền cho CUTTOOL Mobile. Không dùng trợ năng, không root. Mất Shizuku không mất cấu hình.", 14)
+            label(c, "Shizuku phải đang chạy (khởi động qua Wireless Debugging) và cấp quyền cho Macro Monile. Không dùng trợ năng, không root. Mất Shizuku không mất cấu hình.", 14)
             refreshConnection()
         }
         group("Macro chính") { c ->
@@ -360,7 +360,7 @@ class Main : AppCompatActivity() {
                     save(p.copy(game = games.getValue(it)))
                 }
             }
-            button(c, "Xuất backup đầy đủ (macro + A/B + nút nổi)") { export.launch("cuttool-mobile-backup.json") }
+            button(c, "Xuất backup đầy đủ (macro + A/B + nút nổi)") { export.launch("macro-monile-backup.json") }
             button(c, "Khôi phục backup đầy đủ") {
                 import.launch(arrayOf("application/json", "text/*", "application/octet-stream"))
             }

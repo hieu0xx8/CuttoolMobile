@@ -93,7 +93,7 @@ class FloatingController : Service() {
             1,
             Notification.Builder(this, "macro")
                 .setSmallIcon(R.drawable.ic_cut)
-                .setContentTitle("CUTTOOL Mobile")
+                .setContentTitle("Macro Monile")
                 .setContentText("Nút nổi đang bật")
                 .setOngoing(true)
                 .addAction(Notification.Action.Builder(null, "Tắt nút nổi", stop).build())

@@ -9,7 +9,7 @@ import vn.wafu.mobile.macro.Mavuika
 
 data class BackupManager(val name: String, val steps: List<String>, val muted: Boolean) {
     fun json(): String = JSONObject()
-        .put("format", "cuttool-mobile-macro")
+        .put("format", "macro-monile-macro")
         .put("version", if (steps.any(Mavuika::isRaw)) 2 else 1)
         .put("name", name)
         .put("steps", JSONArray(steps))
@@ -44,7 +44,7 @@ data class BackupManager(val name: String, val steps: List<String>, val muted: B
             val bytes = input.readNBytes(limit + 1)
             require(bytes.size <= limit) { "Tệp backup macro vượt 64 KiB" }
             val data = JSONObject(bytes.toString(Charsets.UTF_8))
-            require(data.optString("format") in setOf("wafu-mobile-macro", "cuttool-mobile-macro") && data.getInt("version") in 1..2) {
+            require(data.optString("format") in setOf("wafu-mobile-macro", "cuttool-mobile-macro", "macro-mobile-macro", "macro-monile-macro") && data.getInt("version") in 1..2) {
                 "Chọn tệp backup của một macro. Tệp cấu hình dùng mục Nhập cấu hình JSON."
             }
             val name = data.get("name") as? String ?: error("Thiếu tên macro")
@@ -64,7 +64,7 @@ object FullBackup {
         val pair = ComboManager.load(ctx, profile)
         val pos = ctx.getSharedPreferences("position", 0)
         return JSONObject()
-            .put("format", "cuttool-mobile-backup")
+            .put("format", "macro-monile-backup")
             .put("version", 1)
             .put("profile", JSONObject(profile.json()))
             .put("quickPair", JSONArray(listOf(pair.a, pair.b)))
@@ -75,7 +75,7 @@ object FullBackup {
     /** Returns the profile; applies A/B pair and overlay position as a side effect. */
     fun import(ctx: android.content.Context, text: String): Profile {
         val root = JSONObject(text)
-        if (root.optString("format") != "cuttool-mobile-backup") return Profile.parse(text)
+        if (root.optString("format") !in setOf("cuttool-mobile-backup", "macro-mobile-backup", "macro-monile-backup")) return Profile.parse(text)
         require(root.getInt("version") == 1) { "Phiên bản backup chưa được hỗ trợ" }
         val profile = Profile.parse(root.getJSONObject("profile").toString())
         val pair = root.optJSONArray("quickPair")
