@@ -13,8 +13,8 @@ android {
         minSdk 34
         // targetSdk stays 34 (proven on the RMX5010); raise after on-device Android 17 testing.
         targetSdk 34
-        versionCode 4
-        versionName '1.0.1'
+        versionCode 5
+        versionName '1.0.2'
     }
     packaging {
         jniLibs.useLegacyPackaging = true

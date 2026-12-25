@@ -23,7 +23,7 @@ class WafuComboTest {
 
     @Test fun wafuBuiltInsPresent() {
         assertEquals(
-            setOf(Skirk.eqa120, Skirk.ea120, Skirk.eqa60),
+            setOf(Skirk.eqa120, Skirk.ea120, Skirk.eqa60, Skirk.skirk1, Skirk.skirk2),
             Skirk.presets.keys,
         )
         assertEquals(setOf(Mavuika.full, Mavuika.overload, Mavuika.melt, Mavuika.arlecchino), Mavuika.presets.keys)

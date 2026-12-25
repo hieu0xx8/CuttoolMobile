@@ -142,6 +142,8 @@ class Skirk(val clock: Timeline, val fps: Int, val linux: Boolean) {
         const val eqa120 = "C0:  Combo Skirk C0 EQA 120fps"
         const val ea120 = "C0:  Combo Skirk C0 EA 120fps"
         const val eqa60 = "C0:  Combo Skirk C0 EQA 60fps"
+        const val skirk1 = "skirk1"
+        const val skirk2 = "skirk2"
 
         val blocks = "N3 N3W N3D N2D N2 N2C N2CD N2CD_SLOW N2Q N5D N5 E Q C".split(" ")
         val presets =
@@ -154,6 +156,16 @@ class Skirk(val clock: Timeline, val fps: Int, val linux: Boolean) {
                         .split(" "),
                 eqa60 to
                     "E N2D N2D N2Q N2D N2D N3W N2D N2D N3W N2D N2D N2C N2D N2D N5D".split(" "),
+                // User's own macros from an older build, shipped built-in.
+                skirk1 to listOf(
+                    "E", "N2D", "N2D", "N2Q", "N2D", "N2D", "N3W", "N2D",
+                    "N2D", "N3W", "N2D", "N2CD", "N2D", "N3W", "N2D", "N3",
+                ),
+                skirk2 to listOf(
+                    "Q", "WAIT 1700", "E", "N2D", "N2D", "N2C", "N2D", "N2D",
+                    "N3W", "N2D", "N2D", "N3W", "N2D", "N2CD", "N2D", "N3W",
+                    "N2D", "N3",
+                ),
             )
 
         fun caption(key: String): String =

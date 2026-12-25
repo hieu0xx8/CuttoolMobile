@@ -1,4 +1,4 @@
-# Macro Monile 1.0.1
+# Macro Monile 1.0.2
 
 Trước đây tên CUTTOOL Mobile (1.0.0); đổi tên thành Macro Monile từ 1.0.1. Package vẫn `vn.wafu.mobile` để cài đè giữ dữ liệu.
 
@@ -109,7 +109,7 @@ px). Không tuyên bố chính xác tuyệt đối: số đo phụ thuộc máy 
 
 Build ngoài AndroidIDE (máy tính/VM): `./manual-build.sh test` — build tay
 bằng aapt2/kotlinc/d8 (không Gradle), chạy unit test, ký debug, xuất
-`macro-monile-1.0.1-debug.apk`.
+`macro-monile-1.0.2-debug.apk`.
 
 ## Hướng dẫn sử dụng nhanh
 

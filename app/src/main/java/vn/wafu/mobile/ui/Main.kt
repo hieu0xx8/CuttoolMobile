@@ -214,7 +214,7 @@ class Main : AppCompatActivity() {
         body = col().apply { setPadding(dp(16), dp(20), dp(16), dp(14)) }
         scroll.addView(body)
         setContentView(scroll)
-        label(body, "Macro Monile 1.0.1", 26, true).setPadding(0, 0, 0, dp(12))
+        label(body, "Macro Monile 1.0.2", 26, true).setPadding(0, 0, 0, dp(12))
         group("Kết nối") { c ->
             state = label(c, "", 15)
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
