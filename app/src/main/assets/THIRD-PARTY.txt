@@ -1,0 +1,6 @@
+CUTTOOL (Skirk macros), Copyright (c) 2026 Cuttool. MIT. See CUTTOOL-LICENSE.txt.
+AndroidX and Material Components for Android — The Android Open Source Project and contributors, Apache-2.0.
+Shizuku API and Provider — RikkaApps and contributors, Apache-2.0.
+Kotlin runtime — JetBrains and contributors, Apache-2.0.
+Gradle Wrapper (project) — Gradle contributors, Apache-2.0.
+See Apache-2.0.txt and app/build.gradle.

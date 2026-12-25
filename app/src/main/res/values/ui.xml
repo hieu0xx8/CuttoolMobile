@@ -1,0 +1,1 @@
+<resources><style name="AppTheme" parent="Theme.Material3.DayNight.NoActionBar"><item name="colorPrimary">@color/accent</item><item name="colorOnPrimary">@color/on_accent</item></style><color name="accent">#12685D</color><color name="on_accent">#FFFFFF</color></resources>
